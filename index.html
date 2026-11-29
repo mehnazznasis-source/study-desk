@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyDesk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">StudyDesk</div>
+  <nav>
+    <button data-p="overview" class="on">Overview</button>
+    <button data-p="board">Board</button>
+    <button data-p="journal">Journal</button>
+  </nav>
+  <button class="ghost" id="themeToggle">Light mode</button>
+</header>
+
+<main>
+<!-- OVERVIEW -->
+<section class="page show" id="overview">
+  <h1>Hello, Student!</h1><p class="sub">Here’s your weekly overview.</p>
+  <div class="grid g4">
+    <div class="card stat"><div class="ic">▶</div><b id="sProg">0</b><small>tasks</small><p>In progress</p></div>
+    <div class="card stat"><div class="ic">✓</div><b id="sDone">0</b><p>Completed</p></div>
+    <div class="card stat"><div class="ic">⏱</div><b id="sHours">0.0</b><small>h</small><p>Focus this week</p></div>
+    <div class="card stat"><b id="sStreak">0</b><small>days</small><p>Focus streak</p></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Focus trends</h3><p class="sub" style="margin:0">Minutes per day, from your timer</p>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Task balance</h3>
+      <div class="donutwrap"><div id="donut"><div id="percent">0%</div></div></div>
+      <div class="leg">
+        <div><i style="background:var(--accent)"></i>Completed<b id="completedCount">0</b></div>
+        <div><i style="background:var(--orange)"></i>In progress<b id="progressCount">0</b></div>
+        <div><i style="background:var(--card2)"></i>To do<b id="todoCount">0</b></div>
+      </div>
+    </div>
+    <div class="card timerbox"><h3 style="text-align:left">Focus timer</h3>
+      <div class="ring">
+        <svg width="200" height="200"><circle cx="100" cy="100" r="90" fill="none" stroke="var(--card2)" stroke-width="12"/>
+        <circle id="arc" cx="100" cy="100" r="90" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg>
+        <span id="timer">25:00</span>
+      </div>
+      <p class="sub" id="timerStatus" style="margin:0 0 12px">Ready to focus</p>
+      <button class="btn" id="startBtn">Start</button>
+      <button class="btn o" id="resetBtn">Reset</button>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Reminders</h3><p class="sub" style="margin:0">What’s coming up next</p><div id="reminders"></div></div>
+    <div class="card insight"><h3>Insight</h3><div class="w" id="insightText"></div><button id="openBoard">Open board</button></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>How are you feeling today?</h3>
+    <div class="moods" id="moods"></div><div class="week" id="moodWeek"></div>
+  </div>
+</section>
+
+<!-- BOARD -->
+<section class="page" id="board">
+  <form class="add" id="addForm">
+    <input id="tTitle" placeholder="New assignment…" required>
+    <select id="tSubject"><option>Java</option><option>SQL</option><option>Linear Algebra</option><option>Python</option><option>Physics</option><option>Other</option></select>
+    <select id="tPrio"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select>
+    <input type="date" id="tDue" required>
+    <button class="btn" type="submit">Add task</button>
+  </form>
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="all">All tasks</button>
+    <button class="chip" data-f="high">High priority</button>
+    <button class="chip" data-f="medium">Medium priority</button>
+    <button class="chip" data-f="low">Low priority</button>
+  </div>
+  <div class="cols">
+    <div class="card col"><h3>To do<span id="nTodo">0</span></h3><div id="colTodo"></div></div>
+    <div class="card col"><h3>In progress<span id="nProg">0</span></h3><div id="colProg"></div></div>
+    <div class="card col"><h3>Completed<span id="nDone">0</span></h3><div id="colDone"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="cal-h"><button id="prevM">‹</button><h3 id="calTitle"></h3><button id="nextM">›</button></div>
+    <div class="cal" id="cal"></div>
+  </div>
+  <div class="card quote"><h3 style="color:var(--text)">Quote of the day</h3><p id="quote" style="margin-top:8px"></p></div>
+</section>
+
+<!-- JOURNAL -->
+<section class="page" id="journal">
+  <h1>Journal</h1><p class="sub">Write about your day. It saves automatically.</p>
+  <select id="jDate"></select>
+  <textarea id="jText" placeholder="Write about your day…"></textarea>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
